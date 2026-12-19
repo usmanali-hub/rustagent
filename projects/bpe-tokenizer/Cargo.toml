@@ -1,0 +1,8 @@
+[package]
+name = "bpe-tokenizer"
+version = "0.1.0"
+edition = "2021"
+description = "Byte-level BPE tokenizer in pure std Rust: train merges, encode, decode, save and load"
+license = "MIT"
+
+[dependencies]

@@ -1,2 +1,33 @@
 # rustagent
-Projects built with Rust
+
+Small, finished Rust projects — tokenizers, parsers, data tools — each with tests and measured numbers.
+
+Each project is self-contained: its own Cargo project, its own README with results and failure modes, and a benchmark with a baseline next to every headline number. Projects use the standard library first; dependencies are added only when they earn their place.
+
+## Projects
+
+| Project | What it is | Headline result |
+|---|---|---|
+| [bpe-tokenizer](projects/bpe-tokenizer/) | Byte-level BPE tokenizer: train merges, encode/decode with exact roundtrip, plain-text model files | 3.18 bytes/token on its 36 KB corpus (1.46 held-out); 3.5M tokens/sec encode |
+
+## Status
+
+1 project so far. The collection grows one finished project at a time; unfinished work does not get listed here.
+
+## How to run
+
+Every project builds the same way:
+
+```bash
+cd projects/bpe-tokenizer
+cargo test
+cargo run --release --bin bench
+```
+
+## Related work
+
+The flagship runtime these projects feed into is **anvil**, a safe agent runtime in Rust, in its own repository.
+
+## License
+
+MIT
