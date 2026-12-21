@@ -1,0 +1,12 @@
+[package]
+name = "jsonl-stats"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming JSONL analyzer: per-field numeric stats with exact percentiles and top-value counts"
+license = "MIT"
+
+[dependencies]
+serde_json = "1.0"
+
+[dev-dependencies]
+serde_json = "1.0"
