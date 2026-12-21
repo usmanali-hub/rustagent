@@ -1,0 +1,8 @@
+[package]
+name = "csv-profiler"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming CSV profiler: per-column types, null rates, numeric stats, exact distinct counts and top values"
+license = "MIT"
+
+[dependencies]
