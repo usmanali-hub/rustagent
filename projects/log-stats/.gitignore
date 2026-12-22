@@ -1,0 +1,4 @@
+target/
+# Benchmark data is generated (bench/gen_data.py), never committed.
+bench/*.log
+*.log

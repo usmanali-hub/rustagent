@@ -11,10 +11,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [bpe-tokenizer](projects/bpe-tokenizer/) | Byte-level BPE tokenizer: train merges, encode/decode with exact roundtrip, plain-text model files | 3.18 bytes/token on its 36 KB corpus (1.46 held-out); 3.5M tokens/sec encode |
 | [jsonl-stats](projects/jsonl-stats/) | Streaming JSONL analyzer: per-field stats with exact percentiles, top-10 value counts, equality filters | 593k lines/sec on 200k lines, 5.49× the equivalent Python baseline |
 | [csv-profiler](projects/csv-profiler/) | Streaming CSV profiler: per-column types, null rates, numeric stats, exact distinct counts, top-5 values; hand-rolled parser, std only | 329k rows/sec on 200k rows, 7.20× the equivalent Python baseline |
+| [log-stats](projects/log-stats/) | Streaming HTTP access-log analyzer: status classes, error rate, bytes total, latency p50/p95/p99 from a bounded 1 ms histogram, exact top paths; hand-rolled parser, std only | 2.28M lines/sec on 200k lines, 8.37× the equivalent Python baseline |
 
 ## Status
 
-3 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+4 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -31,6 +32,11 @@ cargo build --release
 python3 bench/run_bench.py
 
 cd ../csv-profiler
+cargo test
+cargo build --release
+python3 bench/run_bench.py
+
+cd ../log-stats
 cargo test
 cargo build --release
 python3 bench/run_bench.py

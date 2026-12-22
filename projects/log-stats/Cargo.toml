@@ -1,0 +1,8 @@
+[package]
+name = "log-stats"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming HTTP access-log analyzer: status classes, top paths, error rate, latency percentiles"
+license = "MIT"
+
+[dependencies]
