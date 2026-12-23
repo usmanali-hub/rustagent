@@ -1,0 +1,8 @@
+[package]
+name = "text-chunker"
+version = "0.1.0"
+edition = "2021"
+description = "Document chunker for RAG: fixed, sentence-aware and paragraph-aware strategies with exact char offsets, JSONL output"
+license = "MIT"
+
+[dependencies]
