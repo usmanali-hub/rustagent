@@ -1,0 +1,8 @@
+[package]
+name = "md-linkcheck"
+version = "0.1.0"
+edition = "2021"
+description = "Markdown link and anchor checker: relative files, GitHub heading slugs, reference links, code-fence aware, std only"
+license = "MIT"
+
+[dependencies]

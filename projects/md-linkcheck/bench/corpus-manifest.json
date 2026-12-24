@@ -1,0 +1,10 @@
+{
+  "files": 2001,
+  "planted_broken": {
+    "missing-file": 200,
+    "missing-anchor": 80,
+    "undefined-reference": 50
+  },
+  "planted_total": 330,
+  "bytes": 2436560
+}

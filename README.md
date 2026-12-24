@@ -13,10 +13,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [csv-profiler](projects/csv-profiler/) | Streaming CSV profiler: per-column types, null rates, numeric stats, exact distinct counts, top-5 values; hand-rolled parser, std only | 329k rows/sec on 200k rows, 7.20× the equivalent Python baseline |
 | [log-stats](projects/log-stats/) | Streaming HTTP access-log analyzer: status classes, error rate, bytes total, latency p50/p95/p99 from a bounded 1 ms histogram, exact top paths; hand-rolled parser, std only | 2.28M lines/sec on 200k lines, 8.37× the equivalent Python baseline |
 | [text-chunker](projects/text-chunker/) | Document chunker for RAG: fixed, sentence-aware and paragraph-aware strategies, overlapping chunks, exact char offsets, JSONL output; std only | 54.2 MB/sec on a 20 MB corpus, 5.04× the equivalent Python baseline |
+| [md-linkcheck](projects/md-linkcheck/) | Markdown link/anchor checker: relative files, GitHub heading slugs, reference links, code-fence aware; std only | 2,001 files / 24,330 links checked, 330 planted broken found exactly, 7.84× the equivalent Python baseline |
 
 ## Status
 
-5 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+6 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -43,6 +44,11 @@ cargo build --release
 python3 bench/run_bench.py
 
 cd ../text-chunker
+cargo test
+cargo build --release
+python3 bench/run_bench.py
+
+cd ../md-linkcheck
 cargo test
 cargo build --release
 python3 bench/run_bench.py
