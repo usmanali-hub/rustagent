@@ -1,0 +1,8 @@
+[package]
+name = "dedup-lines"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming line deduplication preserving first-occurrence order, byte-oriented, std only"
+license = "MIT"
+
+[dependencies]

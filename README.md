@@ -14,10 +14,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [log-stats](projects/log-stats/) | Streaming HTTP access-log analyzer: status classes, error rate, bytes total, latency p50/p95/p99 from a bounded 1 ms histogram, exact top paths; hand-rolled parser, std only | 2.28M lines/sec on 200k lines, 8.37× the equivalent Python baseline |
 | [text-chunker](projects/text-chunker/) | Document chunker for RAG: fixed, sentence-aware and paragraph-aware strategies, overlapping chunks, exact char offsets, JSONL output; std only | 54.2 MB/sec on a 20 MB corpus, 5.04× the equivalent Python baseline |
 | [md-linkcheck](projects/md-linkcheck/) | Markdown link/anchor checker: relative files, GitHub heading slugs, reference links, code-fence aware; std only | 2,001 files / 24,330 links checked, 330 planted broken found exactly, 7.84× the equivalent Python baseline |
+| [dedup-lines](projects/dedup-lines/) | Streaming line deduplication preserving first-occurrence order: byte-oriented (invalid UTF-8 passes through), `--count`, ASCII `--ignore-case`, whitespace `--trim`, stats on stderr; std only | 3.47M lines/sec on 500k lines (89.9% duplicates), 7.19× the equivalent Python baseline, byte-identical to awk |
 
 ## Status
 
-6 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+7 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -49,6 +50,11 @@ cargo build --release
 python3 bench/run_bench.py
 
 cd ../md-linkcheck
+cargo test
+cargo build --release
+python3 bench/run_bench.py
+
+cd ../dedup-lines
 cargo test
 cargo build --release
 python3 bench/run_bench.py
