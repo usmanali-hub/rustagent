@@ -1,0 +1,8 @@
+[package]
+name = "wordfreq"
+version = "0.1.0"
+edition = "2021"
+description = "Streaming word-frequency counter: top-N with stopwords and min-length filters, ASCII tokens, std only"
+license = "MIT"
+
+[dependencies]

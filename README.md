@@ -15,10 +15,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [text-chunker](projects/text-chunker/) | Document chunker for RAG: fixed, sentence-aware and paragraph-aware strategies, overlapping chunks, exact char offsets, JSONL output; std only | 54.2 MB/sec on a 20 MB corpus, 5.04× the equivalent Python baseline |
 | [md-linkcheck](projects/md-linkcheck/) | Markdown link/anchor checker: relative files, GitHub heading slugs, reference links, code-fence aware; std only | 2,001 files / 24,330 links checked, 330 planted broken found exactly, 7.84× the equivalent Python baseline |
 | [dedup-lines](projects/dedup-lines/) | Streaming line deduplication preserving first-occurrence order: byte-oriented (invalid UTF-8 passes through), `--count`, ASCII `--ignore-case`, whitespace `--trim`, stats on stderr; std only | 3.47M lines/sec on 500k lines (89.9% duplicates), 7.19× the equivalent Python baseline, byte-identical to awk |
+| [wordfreq](projects/wordfreq/) | Streaming word-frequency counter: top-N (count desc, word asc on ties), built-in stopwords, min-length filter, ASCII tokens, chunk-boundary safe; std only | 13.1M tokens/sec on 4M tokens, 4.67× the equivalent Python baseline, 7.4 MB vs 271 MB peak memory |
 
 ## Status
 
-7 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+8 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -55,6 +56,11 @@ cargo build --release
 python3 bench/run_bench.py
 
 cd ../dedup-lines
+cargo test
+cargo build --release
+python3 bench/run_bench.py
+
+cd ../wordfreq
 cargo test
 cargo build --release
 python3 bench/run_bench.py
