@@ -1,0 +1,8 @@
+[package]
+name = "sha256-tool"
+version = "0.1.0"
+edition = "2021"
+description = "SHA-256 from scratch in std-only Rust: streaming file/stdin hashing, sha256sum-compatible output"
+license = "MIT"
+
+[dependencies]
