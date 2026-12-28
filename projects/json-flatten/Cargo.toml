@@ -1,0 +1,8 @@
+[package]
+name = "json-flatten"
+version = "0.1.0"
+edition = "2021"
+description = "Flatten nested JSON to dotted-path key=value lines: hand-written recursive-descent parser, streaming leaves, no DOM, std only"
+license = "MIT"
+
+[dependencies]
