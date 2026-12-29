@@ -1,0 +1,8 @@
+[package]
+name = "glob-match"
+version = "0.1.0"
+edition = "2021"
+description = "Glob pattern matching engine and CLI: *, ?, character classes, ** path segments, escapes; DP matcher that cannot blow up, std only"
+license = "MIT"
+
+[dependencies]
