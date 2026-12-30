@@ -19,10 +19,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [sha256-tool](projects/sha256-tool/) | SHA-256 from scratch (FIPS 180-4): streaming library + sha256sum-compatible CLI, NIST vectors, every padding boundary and split point tested; std only, no unsafe, no intrinsics | 147 MB/sec scalar on 256 MiB; Python hashlib/OpenSSL with SHA-NI is 4.94× faster (724 MB/sec), sha256sum 791 MB/sec — digests byte-identical across all three |
 | [json-flatten](projects/json-flatten/) | Flatten nested JSON to dotted-path `key=value` lines: hand-written recursive-descent parser, leaves emitted during parse, no DOM, literal numbers, duplicate keys preserved; std only | 10.3M leaves/sec on 100k nested records (43.9 MB), 21.60× the equivalent Python baseline, 44 MB vs 713 MB peak memory |
 | [glob-match](projects/glob-match/) | Glob pattern engine + grep-shaped CLI: `*`, `?`, character classes, `**` path segments, escapes, `--path` mode; DP matcher, no exponential blowup; std only | 7.68M lines/sec on 1M path-like strings across six patterns, 3.10× the equivalent Python fnmatch baseline, 0 disagreements in 948,276 oracle cases vs `fnmatchcase` |
+| [diff-lines](projects/diff-lines/) | Line diff tool: Myers exact core, unique-anchor splitting for large files, capped fallback instead of the quadratic worst case, unified output, `diff(1)` exit codes; std only | 1.30M lines/sec on a 50k-line pair with scattered edits, 7.05× the equivalent Python difflib baseline, both outputs verified to reconstruct the target; 557 oracle cases vs `diff -u --minimal`, 0 failures |
 
 ## Status
 
-11 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+12 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -79,6 +80,12 @@ cargo build --release
 python3 bench/run_bench.py
 
 cd ../glob-match
+cargo test
+cargo build --release
+python3 bench/oracle_check.py
+python3 bench/run_bench.py
+
+cd ../diff-lines
 cargo test
 cargo build --release
 python3 bench/oracle_check.py

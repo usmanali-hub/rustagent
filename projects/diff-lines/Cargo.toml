@@ -1,0 +1,8 @@
+[package]
+name = "diff-lines"
+version = "0.1.0"
+edition = "2021"
+description = "Line diff tool: Myers core with unique-anchor splitting for large files, unified diff output, diff(1) exit codes; std only"
+license = "MIT"
+
+[dependencies]
