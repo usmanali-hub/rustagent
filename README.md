@@ -20,10 +20,11 @@ Each project is self-contained: its own Cargo project, its own README with resul
 | [json-flatten](projects/json-flatten/) | Flatten nested JSON to dotted-path `key=value` lines: hand-written recursive-descent parser, leaves emitted during parse, no DOM, literal numbers, duplicate keys preserved; std only | 10.3M leaves/sec on 100k nested records (43.9 MB), 21.60× the equivalent Python baseline, 44 MB vs 713 MB peak memory |
 | [glob-match](projects/glob-match/) | Glob pattern engine + grep-shaped CLI: `*`, `?`, character classes, `**` path segments, escapes, `--path` mode; DP matcher, no exponential blowup; std only | 7.68M lines/sec on 1M path-like strings across six patterns, 3.10× the equivalent Python fnmatch baseline, 0 disagreements in 948,276 oracle cases vs `fnmatchcase` |
 | [diff-lines](projects/diff-lines/) | Line diff tool: Myers exact core, unique-anchor splitting for large files, capped fallback instead of the quadratic worst case, unified output, `diff(1)` exit codes; std only | 1.30M lines/sec on a 50k-line pair with scattered edits, 7.05× the equivalent Python difflib baseline, both outputs verified to reconstruct the target; 557 oracle cases vs `diff -u --minimal`, 0 failures |
+| [base64-tool](projects/base64-tool/) | Base64 (RFC 4648) from scratch: streaming encode/decode, standard and URL-safe alphabets, 76-column coreutils-shaped wrapping, strict decode (invalid chars, bad/missing padding, non-canonical trailing bits rejected with input offsets); std only | 843 MB/sec wrapped encode on 64 MiB, 8.19× the Python `encodebytes` baseline (820 MB/sec no-wrap, 3.22× Python's C `b64encode`); decode 545 MB/sec, 2.26× Python `b64decode`; byte-identical to Python oracle and coreutils, 1,004 oracle cases, 0 failures |
 
 ## Status
 
-12 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
+13 finished projects. The collection's publish milestone — three finished projects — is reached; unfinished work does not get listed here.
 
 ## How to run
 
@@ -86,6 +87,12 @@ python3 bench/oracle_check.py
 python3 bench/run_bench.py
 
 cd ../diff-lines
+cargo test
+cargo build --release
+python3 bench/oracle_check.py
+python3 bench/run_bench.py
+
+cd ../base64-tool
 cargo test
 cargo build --release
 python3 bench/oracle_check.py

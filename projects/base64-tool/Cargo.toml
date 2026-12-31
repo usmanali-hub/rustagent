@@ -1,0 +1,8 @@
+[package]
+name = "base64-tool"
+version = "0.1.0"
+edition = "2021"
+description = "Base64 (RFC 4648) from scratch in std-only Rust: streaming encode/decode, strict validation, coreutils-shaped CLI"
+license = "MIT"
+
+[dependencies]
