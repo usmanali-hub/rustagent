@@ -1,0 +1,8 @@
+[package]
+name = "uuid-tool"
+version = "0.1.0"
+edition = "2021"
+description = "UUID (RFC 9562) generation and inspection from scratch in std-only Rust: strict canonical parsing with error offsets, v4/v7 generation, monotonic v7"
+license = "MIT"
+
+[dependencies]
